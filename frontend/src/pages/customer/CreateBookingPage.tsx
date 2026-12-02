@@ -489,25 +489,7 @@ export const CreateBookingPage: React.FC<{ defaultMode?: 'RIDE' | 'DRIVER' }> = 
                 })}
               </div>
 
-              {serviceType === 'OWN_CAR_DRIVER' && (
-                <div className="pt-2 border-t border-slate-800/70">
-                  <label className="text-xs font-medium text-slate-300 block mb-1.5">Own-Car Hiring Type</label>
-                  <select
-                    value={serviceSubtype}
-                    onChange={(e) => setServiceSubtype(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="ONE_WAY">One-Way Driver</option>
-                    <option value="ROUND_TRIP">Round-Trip Driver</option>
-                    <option value="HOURLY">Hourly Driver</option>
-                    <option value="FULL_DAY">Full-Day Chauffeur</option>
-                    <option value="AIRPORT_TRANSFER">Airport Transfer</option>
-                    <option value="EVENT_DRIVER">Event / Valet Driver</option>
-                    <option value="NIGHT_DRIVER">Night Safe Driver</option>
-                    <option value="OUTSTATION">Outstation Chauffeur</option>
-                  </select>
-                </div>
-              )}
+              
 
               {serviceType === 'CAR_LUGGAGE_DELIVERY' && (
                 <div className="pt-2 border-t border-slate-800/70 flex items-center justify-between gap-4">
