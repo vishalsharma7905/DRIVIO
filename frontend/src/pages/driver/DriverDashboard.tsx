@@ -207,7 +207,25 @@ export const DriverDashboard: React.FC = () => {
 
       {/* KYC Warning Banner if not verified */}
       
-
+{verificationStatus !== 'VERIFIED' && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start space-x-4">
+          <AlertTriangle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
+          <div className="flex-1">
+            <h3 className="font-semibold text-amber-900">KYC Verification {verificationStatus}</h3>
+            <p className="text-sm text-amber-700 mt-1">
+              {verificationStatus === 'PENDING'
+                ? 'Your driving license and documents are currently under review by our operations team. You can view or upload additional documents anytime.'
+                : 'Your documents were rejected. Please review administrator comments and re-upload your driving license.'}
+            </p>
+            <Link
+              to="/driver/verification"
+              className="inline-flex items-center text-sm font-semibold text-amber-900 underline mt-2 hover:text-amber-800"
+            >
+              Manage KYC Documents <ArrowRight className="w-4 h-4 ml-1" />
+            </Link>
+          </div>
+        </div>
+      )}
       {/* Four Distinct Financial Balances (Phase 4) */}
       {balances && (
         <div className="bg-[#1C1F1D] rounded-3xl p-6 border border-[#2B2F2C] space-y-5">
